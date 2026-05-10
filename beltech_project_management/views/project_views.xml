@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_beltech_project_list" model="ir.ui.view">
+        <field name="name">beltech.project.list</field>
+        <field name="model">beltech.project</field>
+        <field name="arch" type="xml">
+
+            <list string="Projects">
+                <field name="name"/>
+                <field name="manager"/>
+                <field name="budget"/>
+                <field name="status"/>
+            </list>
+
+        </field>
+    </record>
+
+
+    <!-- FORM VIEW -->
+    <record id="view_beltech_project_form" model="ir.ui.view">
+        <field name="name">beltech.project.form</field>
+        <field name="model">beltech.project</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="manager"/>
+                        <field name="budget"/>
+                        <field name="status"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+
+    <!-- ACTION -->
+    <record id="action_beltech_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">beltech.project</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- MAIN MENU -->
+    <menuitem id="beltech_project_main_menu" name="BelTech Projects" action="action_beltech_project"/>
+
+    <!-- SUB MENU -->
+    <menuitem
+        id="beltech_project_menu"
+        name="Projects"
+        parent="beltech_project_main_menu"
+        action="action_beltech_project"
+    />
+
+</odoo>
